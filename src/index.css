@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+@theme {
+  --color-emerald-deep: #04382B;
+  --color-emerald-mid: #084736;
+  --color-forest-dark: #02261D;
+  --color-gold-royal: #D4A449;
+  --color-gold-metallic: #EFCF78;
+  --color-gold-bronze: #B58348;
+  --color-cream-warm: #FFF1D4;
+  --color-cream-card: #F4E9D2;
+  --color-cream-parchment: #EDDFC2;
+  --color-brown-dark: #3A1E11;
+  --color-brown-ink: #2B150C;
+
+  --font-display: "Cinzel", Georgia, "Times New Roman", serif;
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --bg-primary: #04382B;
+  --bg-secondary: #02261D;
+  --bg-glow: #084736;
+  --accent-gold: #D4A449;
+  --accent-gold-light: #EFCF78;
+  --surface-cream: #F4E9D2;
+  --surface-cream-deep: #EDDFC2;
+  --text-cream: #FFF1D4;
+  --text-brown: #2B150C;
+  --shadow-warm: 0 14px 36px -10px rgba(2, 24, 18, 0.45), 0 4px 14px -2px rgba(212, 164, 73, 0.12);
+  --shadow-card: 0 10px 28px -8px rgba(2, 24, 18, 0.35);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+  font-family: var(--font-sans);
+  font-size: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Subtle metallic gold text gradient (headings and prices only) */
+.text-gold-metallic {
+  background: linear-gradient(180deg, #FFF0BA 0%, #EFCF78 42%, #D4A449 78%, #B58348 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Subtle emerald radial glow for Hero & Menu sections (max 1 gradient per section) */
+.bg-emerald-radial {
+  background: radial-gradient(ellipse 80% 60% at 50% 25%, #084736 0%, #04382B 60%, #02261D 100%);
+}
+
+/* Consistent focus ring in metallic gold */
+.focus-gold:focus-visible {
+  outline: 2px solid #EFCF78;
+  outline-offset: 3px;
+}
+
+/* Section spacing tokens */
+.section-pad {
+  padding-top: 64px;
+  padding-bottom: 64px;
+}
+
+@media (min-width: 768px) {
+  .section-pad {
+    padding-top: 96px;
+    padding-bottom: 96px;
+  }
+}
+
+/* Loading Screen Animations (all disabled automatically by prefers-reduced-motion above) */
+@keyframes loaderPatternDrift {
+  0% {
+    background-position: 0px 0px;
+  }
+  100% {
+    background-position: 120px 120px;
+  }
+}
+
+@keyframes loaderSheen {
+  0% {
+    transform: translateX(-130%) skewX(-20deg);
+  }
+  45%,
+  100% {
+    transform: translateX(230%) skewX(-20deg);
+  }
+}
+
+@keyframes loaderGlowPulse {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 18px rgba(239, 207, 120, 0.28));
+  }
+  50% {
+    filter: drop-shadow(0 0 32px rgba(239, 207, 120, 0.5));
+  }
+}
+
+@keyframes loaderParticleFloat {
+  0%,
+  100% {
+    transform: translateY(0px) scale(1);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translateY(-14px) scale(1.25);
+    opacity: 0.75;
+  }
+}
+
+@keyframes loaderBarShine {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(250%);
+  }
+}
+
+.loader-pattern-drift {
+  animation: loaderPatternDrift 36s linear infinite;
+}
+
+.loader-logo-glow {
+  animation: loaderGlowPulse 3.6s ease-in-out infinite;
+}
+
+.loader-logo-sheen {
+  animation: loaderSheen 3.4s ease-in-out infinite;
+}
+
+.loader-particle {
+  animation: loaderParticleFloat var(--particle-duration, 5s) ease-in-out infinite;
+  animation-delay: var(--particle-delay, 0s);
+}
+
+.loader-bar-shine {
+  animation: loaderBarShine 2s ease-in-out infinite;
+}
