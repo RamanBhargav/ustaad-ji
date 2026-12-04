@@ -5,7 +5,7 @@ export const subscriptionPlans = [
     daysCovered: 'Monday to Friday',
     price: '$350',
     period: '/ Month',
-    ctaLabel: 'Enquire Now',
+    ctaLabel: 'Book Now',
     featured: false,
   },
   {
@@ -14,7 +14,7 @@ export const subscriptionPlans = [
     daysCovered: 'Monday to Saturday',
     price: '$370',
     period: '/ Month',
-    ctaLabel: 'Enquire Now',
+    ctaLabel: 'Book Now',
     featured: true,
   },
   {
@@ -23,7 +23,7 @@ export const subscriptionPlans = [
     daysCovered: 'Monday to Sunday',
     price: '$400',
     period: '/ Month',
-    ctaLabel: 'Enquire Now',
+    ctaLabel: 'Book Now',
     featured: false,
   },
 ];

@@ -52,7 +52,7 @@ export function Hero() {
             </GoldButton>
 
             <GoldButton href="#plans" variant="secondary" size="lg">
-              <span>Subscribe Now</span>
+              <span>Book Tiffin Now</span>
             </GoldButton>
           </div>
 
