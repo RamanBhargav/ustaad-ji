@@ -74,16 +74,18 @@ export function OrnamentalDivider({ className = 'w-full max-w-xs mx-auto my-4' }
   );
 }
 
+const CORNER_POS_CLASSES = {
+  'top-left': 'top-0 left-0',
+  'top-right': 'top-0 right-0 scale-x-[-1]',
+  'bottom-left': 'bottom-0 left-0 scale-y-[-1]',
+  'bottom-right': 'bottom-0 right-0 scale-[-1]',
+};
+
 /**
  * Subtle corner mandala/arch filigree inspired by the poster corners.
  */
 export function CornerFiligree({ position = 'top-left', className = '' }) {
-  const posClasses = {
-    'top-left': 'top-0 left-0',
-    'top-right': 'top-0 right-0 scale-x-[-1]',
-    'bottom-left': 'bottom-0 left-0 scale-y-[-1]',
-    'bottom-right': 'bottom-0 right-0 scale-[-1]',
-  }[position];
+  const posClasses = CORNER_POS_CLASSES[position];
 
   return (
     <svg

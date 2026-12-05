@@ -29,6 +29,7 @@ export function LoadingScreen({ onComplete }) {
   useEffect(() => {
     let cancelled = false;
     let maxSeen = 12;
+    const timers = [];
 
     const advanceTo = (target) => {
       if (cancelled) return;
@@ -44,48 +45,54 @@ export function LoadingScreen({ onComplete }) {
         img.src = src;
       });
 
-    const waitDomReady = () =>
+    const domPromise =
       document.readyState === 'complete'
         ? Promise.resolve()
         : new Promise((resolve) => window.addEventListener('load', resolve, { once: true }));
 
-    const waitFonts = () =>
-      document.fonts?.ready ? document.fonts.ready.catch(() => {}) : Promise.resolve();
+    const fontsPromise = document.fonts?.ready
+      ? document.fonts.ready.catch(() => {})
+      : Promise.resolve();
 
-    const minDisplayBeat = new Promise((resolve) => setTimeout(resolve, 950));
-    const safetyTimeout = new Promise((resolve) => setTimeout(resolve, 2600));
-
-    waitDomReady().then(() => advanceTo(38));
-    waitFonts().then(() => advanceTo(62));
-    Promise.all([
+    const assetsPromise = Promise.all([
       preloadImage('/images/ustaad-ji-logo.webp'),
       preloadImage('/images/food/hero-thali-768.webp'),
-    ]).then(() => advanceTo(86));
+    ]);
+
+    const minDisplayBeat = new Promise((resolve) => {
+      timers.push(setTimeout(resolve, 950));
+    });
+    const safetyTimeout = new Promise((resolve) => {
+      timers.push(setTimeout(resolve, 2600));
+    });
+
+    domPromise.then(() => advanceTo(38));
+    fontsPromise.then(() => advanceTo(62));
+    assetsPromise.then(() => advanceTo(86));
 
     const finishLoading = () => {
       if (cancelled) return;
       advanceTo(100);
-      setTimeout(() => {
-        if (!cancelled) setIsExiting(true);
-      }, 220);
-      setTimeout(() => {
-        if (!cancelled) onComplete?.();
-      }, 650);
+      timers.push(
+        setTimeout(() => {
+          if (!cancelled) setIsExiting(true);
+        }, 220)
+      );
+      timers.push(
+        setTimeout(() => {
+          if (!cancelled) onComplete?.();
+        }, 650)
+      );
     };
 
     Promise.race([
-      Promise.all([
-        waitDomReady(),
-        waitFonts(),
-        preloadImage('/images/ustaad-ji-logo.webp'),
-        preloadImage('/images/food/hero-thali-768.webp'),
-        minDisplayBeat,
-      ]),
+      Promise.all([domPromise, fontsPromise, assetsPromise, minDisplayBeat]),
       safetyTimeout,
     ]).then(finishLoading);
 
     return () => {
       cancelled = true;
+      timers.forEach(clearTimeout);
     };
   }, [onComplete]);
 

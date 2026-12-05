@@ -20,6 +20,14 @@ export function FoodGallery() {
     });
   }, [selectedIndex]);
 
+  const goPrev = useCallback(() => {
+    setSelectedIndex((prev) => (prev - 1 + galleryItems.length) % galleryItems.length);
+  }, []);
+
+  const goNext = useCallback(() => {
+    setSelectedIndex((prev) => (prev + 1) % galleryItems.length);
+  }, []);
+
   useEffect(() => {
     if (!isOpen) return;
     closeBtnRef.current?.focus();
@@ -31,9 +39,9 @@ export function FoodGallery() {
       if (e.key === 'Escape') {
         closeLightbox();
       } else if (e.key === 'ArrowRight') {
-        setSelectedIndex((prev) => (prev + 1) % galleryItems.length);
+        goNext();
       } else if (e.key === 'ArrowLeft') {
-        setSelectedIndex((prev) => (prev - 1 + galleryItems.length) % galleryItems.length);
+        goPrev();
       }
     };
 
@@ -42,7 +50,7 @@ export function FoodGallery() {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [isOpen, closeLightbox]);
+  }, [isOpen, closeLightbox, goNext, goPrev]);
 
   return (
     <section id="gallery" className="section-pad bg-[#04382B] border-b border-[#D4A449]/25">
@@ -142,11 +150,7 @@ export function FoodGallery() {
               <div className="flex items-center gap-2 shrink-0">
                 <button
                   type="button"
-                  onClick={() =>
-                    setSelectedIndex(
-                      (prev) => (prev - 1 + galleryItems.length) % galleryItems.length
-                    )
-                  }
+                  onClick={goPrev}
                   aria-label="Previous dish"
                   className="w-11 h-11 rounded-full bg-[#02261D] border border-[#D4A449]/60 text-[#EFCF78] flex items-center justify-center hover:bg-[#084736] focus-gold cursor-pointer"
                 >
@@ -154,7 +158,7 @@ export function FoodGallery() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => setSelectedIndex((prev) => (prev + 1) % galleryItems.length)}
+                  onClick={goNext}
                   aria-label="Next dish"
                   className="w-11 h-11 rounded-full bg-[#02261D] border border-[#D4A449]/60 text-[#EFCF78] flex items-center justify-center hover:bg-[#084736] focus-gold cursor-pointer"
                 >
